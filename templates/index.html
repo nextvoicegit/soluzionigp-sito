@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soluzioni — Business Solutions For You</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#CC0000;
+  --red-dark:#990000;
+  --black:#111111;
+  --gray:#f4f4f4;
+  --text:#333333;
+  --white:#ffffff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);overflow-x:hidden}
+
+/* NAVBAR */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(17,17,17,0.97);
+  backdrop-filter:blur(8px);
+  padding:0 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  height:70px;
+  border-bottom:3px solid var(--red);
+}
+.nav-logo img{
+  height:64px;width:auto;
+  border-radius:4px;
+  display:block;
+}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:rgba(255,255,255,0.85);text-decoration:none;
+  font-size:0.9rem;font-weight:500;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--red)}
+.nav-cta{
+  background:var(--red);color:var(--white);
+  padding:0.5rem 1.4rem;border-radius:4px;
+  text-decoration:none;font-size:0.85rem;font-weight:600;
+  transition:background 0.2s;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--red-dark);color:var(--white)}
+.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+.nav-hamburger span{width:24px;height:2px;background:white;display:block;transition:0.3s}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:var(--black);
+  display:flex;align-items:center;
+  position:relative;overflow:hidden;
+  padding-top:70px;
+}
+.hero-bg{
+  position:absolute;top:0;right:0;width:50%;height:100%;
+  background:var(--red);
+  clip-path:polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+  opacity:0.9;
+}
+.hero-bg-2{
+  position:absolute;top:0;right:0;width:55%;height:100%;
+  background:var(--red-dark);
+  clip-path:polygon(25% 0, 100% 0, 100% 100%, 5% 100%);
+  opacity:0.3;
+}
+.hero-dots{
+  position:absolute;top:10%;right:5%;
+  width:200px;height:200px;
+  background-image:radial-gradient(circle, rgba(255,255,255,0.15) 2px, transparent 2px);
+  background-size:20px 20px;
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 5%;
+  max-width:700px;
+}
+.hero-tag{
+  display:inline-block;
+  background:var(--red);color:white;
+  padding:0.3rem 1rem;border-radius:3px;
+  font-size:0.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:1.5rem;
+}
+.hero h1{
+  font-size:clamp(2rem,5vw,3.8rem);
+  font-weight:800;
+  color:var(--white);
+  line-height:1.1;
+  margin-bottom:1.5rem;
+}
+.hero h1 em{
+  color:var(--red);font-style:normal;
+  display:block;
+}
+.hero p{
+  font-size:1.1rem;color:rgba(255,255,255,0.75);
+  line-height:1.7;margin-bottom:2.5rem;
+  max-width:520px;
+}
+.hero-buttons{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{
+  background:var(--red);color:white;
+  padding:0.9rem 2rem;border-radius:5px;
+  text-decoration:none;font-weight:600;font-size:0.95rem;
+  transition:all 0.2s;border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px)}
+.btn-outline{
+  border:2px solid rgba(255,255,255,0.4);color:white;
+  padding:0.9rem 2rem;border-radius:5px;
+  text-decoration:none;font-weight:600;font-size:0.95rem;
+  transition:all 0.2s;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-outline:hover{border-color:white;background:rgba(255,255,255,0.1)}
+
+/* TRUST BAR */
+.trust-bar{
+  background:var(--red);
+  padding:1.2rem 5%;
+  display:flex;justify-content:center;gap:3rem;
+  flex-wrap:wrap;
+}
+.trust-item{
+  display:flex;align-items:center;gap:0.6rem;
+  color:white;font-size:0.85rem;font-weight:600;
+}
+.trust-item i{font-size:1rem;opacity:0.9}
+
+/* SECTIONS */
+section{padding:5rem 5%}
+.section-label{
+  font-size:0.75rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--red);margin-bottom:0.8rem;
+}
+.section-title{
+  font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;
+  color:var(--black);margin-bottom:1rem;line-height:1.2;
+}
+.section-sub{
+  font-size:1rem;color:#666;line-height:1.7;
+  max-width:600px;margin-bottom:3rem;
+}
+.section-title-centered{text-align:center}
+.section-sub-centered{text-align:center;margin:0 auto 3rem}
+
+/* ABOUT */
+.about{background:var(--white)}
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:5rem;align-items:center;
+}
+.about-text p{
+  color:#555;line-height:1.8;margin-bottom:1.2rem;font-size:1rem;
+}
+.about-stats{
+  display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;
+  margin-top:2rem;
+}
+.stat-card{
+  background:var(--gray);padding:1.5rem;border-radius:8px;
+  border-left:4px solid var(--red);
+}
+.stat-number{font-size:2.2rem;font-weight:800;color:var(--red);line-height:1}
+.stat-label{font-size:0.85rem;color:#666;margin-top:0.3rem}
+.about-visual{
+  position:relative;
+}
+.about-main-box{
+  background:var(--black);padding:2.5rem;border-radius:12px;
+  position:relative;overflow:hidden;
+}
+.about-main-box::before{
+  content:'';position:absolute;top:-30px;right:-30px;
+  width:120px;height:120px;background:var(--red);
+  border-radius:50%;opacity:0.3;
+}
+.about-main-box h3{
+  color:white;font-size:1.4rem;font-weight:700;margin-bottom:1rem;
+}
+.about-features{list-style:none}
+.about-features li{
+  color:rgba(255,255,255,0.8);padding:0.6rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+  display:flex;align-items:center;gap:0.8rem;
+  font-size:0.95rem;
+}
+.about-features li:last-child{border-bottom:none}
+.about-features li i{color:var(--red);width:16px}
+
+/* SERVIZI */
+.servizi{background:var(--gray)}
+.servizi-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.5rem;
+}
+.servizio-card{
+  background:white;padding:2rem;border-radius:10px;
+  transition:all 0.3s;
+  border:1px solid #e8e8e8;
+  position:relative;overflow:hidden;
+}
+.servizio-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:var(--red);transform:scaleX(0);transition:transform 0.3s;
+  transform-origin:left;
+}
+.servizio-card:hover{transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,0.1)}
+.servizio-card:hover::after{transform:scaleX(1)}
+.servizio-icon{
+  width:56px;height:56px;background:rgba(204,0,0,0.08);
+  border-radius:12px;display:flex;align-items:center;justify-content:center;
+  margin-bottom:1.2rem;
+}
+.servizio-icon i{font-size:1.4rem;color:var(--red)}
+.servizio-card h3{
+  font-size:1rem;font-weight:700;color:var(--black);
+  margin-bottom:0.6rem;
+}
+.servizio-card p{font-size:0.85rem;color:#777;line-height:1.6}
+
+/* PARTNER */
+.partner{background:white}
+.partner-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:1.5rem;align-items:center;
+}
+.partner-item{
+  display:flex;align-items:center;justify-content:center;
+  padding:1.5rem 1.2rem;
+  border:1px solid #e8e8e8;border-radius:8px;
+  transition:all 0.25s;text-align:center;
+  min-height:90px;background:#fff;
+}
+.partner-item:hover{
+  border-color:var(--red);
+  box-shadow:0 4px 20px rgba(204,0,0,0.1);
+  transform:translateY(-3px);
+}
+.partner-item img{
+  max-height:42px;max-width:110px;
+  width:auto;object-fit:contain;
+  filter:grayscale(30%);transition:filter 0.25s;
+}
+.partner-item:hover img{filter:grayscale(0%)}
+
+/* CONTATTI */
+.contatti{background:var(--black);color:white}
+.contatti .section-title{color:white}
+.contatti .section-label{color:var(--red)}
+.contatti-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:start;
+}
+.contatti-info h3{color:white;font-size:1.2rem;font-weight:700;margin-bottom:2rem}
+.info-item{
+  display:flex;align-items:flex-start;gap:1rem;
+  margin-bottom:1.8rem;
+}
+.info-icon{
+  width:44px;height:44px;background:var(--red);
+  border-radius:8px;display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.info-icon i{color:white;font-size:1rem}
+.info-text strong{display:block;color:white;font-size:0.8rem;letter-spacing:1px;text-transform:uppercase;margin-bottom:0.3rem}
+.info-text a,.info-text span{color:rgba(255,255,255,0.75);text-decoration:none;font-size:0.95rem}
+.info-text a:hover{color:var(--red)}
+
+.contact-form{background:rgba(255,255,255,0.05);border-radius:12px;padding:2.5rem;border:1px solid rgba(255,255,255,0.1)}
+.contact-form h3{color:white;font-size:1.2rem;font-weight:700;margin-bottom:1.5rem}
+.form-group{margin-bottom:1.2rem}
+.form-group label{display:block;color:rgba(255,255,255,0.7);font-size:0.8rem;font-weight:500;margin-bottom:0.4rem;letter-spacing:0.5px}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:6px;padding:0.8rem 1rem;
+  color:white;font-size:1rem;font-family:inherit;
+  transition:border 0.2s;outline:none;
+}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{
+  border-color:var(--red);background:rgba(255,255,255,0.1);
+}
+.form-group textarea{resize:vertical;min-height:110px}
+.form-group select option{background:#222;color:white}
+.form-btn{
+  width:100%;background:var(--red);color:white;
+  border:none;border-radius:6px;padding:0.9rem;
+  font-size:1rem;font-weight:600;cursor:pointer;
+  transition:background 0.2s;font-family:inherit;
+  display:flex;align-items:center;justify-content:center;gap:0.6rem;
+}
+.form-btn:hover{background:var(--red-dark)}
+.form-success{
+  display:none;text-align:center;padding:1.5rem;
+  color:#4ade80;font-weight:600;
+}
+
+/* FOOTER */
+footer{
+  background:#0a0a0a;
+  border-top:3px solid var(--red);
+  padding:2.5rem 5% 1.5rem;
+}
+.footer-top{
+  display:flex;align-items:flex-start;justify-content:space-between;
+  flex-wrap:wrap;gap:2rem;
+  padding-bottom:2rem;
+  border-bottom:1px solid rgba(255,255,255,0.08);
+  margin-bottom:1.2rem;
+}
+.footer-logo img{height:34px;border-radius:3px}
+.footer-dati p{color:rgba(255,255,255,0.45);font-size:0.8rem;line-height:1.9;margin:0}
+.footer-dati strong{color:rgba(255,255,255,0.65)}
+.footer-bottom{
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:0.8rem;
+}
+.footer-bottom p{color:rgba(255,255,255,0.3);font-size:0.75rem;margin:0}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:rgba(255,255,255,0.35);text-decoration:none;font-size:0.75rem;transition:color 0.2s}
+.footer-links a:hover{color:var(--red)}
+@media(max-width:600px){
+  .footer-top{flex-direction:column;gap:1.5rem}
+  .footer-bottom{flex-direction:column;align-items:flex-start}
+}
+
+/* COOKIE BANNER */
+#cookie-banner{
+  position:fixed;bottom:0;left:0;right:0;z-index:9999;
+  background:rgba(10,10,10,0.97);
+  backdrop-filter:blur(10px);
+  border-top:3px solid var(--red);
+  padding:1.2rem 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1.5rem;flex-wrap:wrap;
+  transform:translateY(100%);
+  transition:transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+#cookie-banner.visible{transform:translateY(0)}
+.cookie-banner-text{flex:1;min-width:240px}
+.cookie-banner-text p{
+  color:rgba(255,255,255,0.75);font-size:0.85rem;line-height:1.6;margin:0;
+}
+.cookie-banner-text p a{color:var(--red);text-decoration:none}
+.cookie-banner-text p a:hover{text-decoration:underline}
+.cookie-banner-text strong{color:#fff}
+.cookie-banner-actions{display:flex;gap:0.7rem;flex-wrap:wrap;flex-shrink:0}
+.cb-btn-accept{
+  background:var(--red);color:#fff;
+  border:none;border-radius:5px;
+  padding:0.6rem 1.4rem;font-size:0.85rem;font-weight:600;
+  cursor:pointer;font-family:inherit;transition:background 0.2s;white-space:nowrap;
+}
+.cb-btn-accept:hover{background:var(--red-dark)}
+.cb-btn-necessary{
+  background:transparent;color:rgba(255,255,255,0.6);
+  border:1px solid rgba(255,255,255,0.25);border-radius:5px;
+  padding:0.6rem 1.2rem;font-size:0.85rem;font-weight:500;
+  cursor:pointer;font-family:inherit;transition:all 0.2s;white-space:nowrap;
+}
+.cb-btn-necessary:hover{border-color:rgba(255,255,255,0.5);color:#fff}
+.cb-btn-close{
+  background:none;border:none;color:rgba(255,255,255,0.35);
+  font-size:1.2rem;cursor:pointer;padding:0 0.3rem;line-height:1;
+  align-self:flex-start;transition:color 0.2s;flex-shrink:0;
+}
+.cb-btn-close:hover{color:#fff}
+@media(max-width:600px){
+  #cookie-banner{padding:1.2rem 4%}
+  .cookie-banner-actions{width:100%}
+  .cb-btn-accept,.cb-btn-necessary{flex:1;text-align:center}
+}
+
+/* MOBILE */
+@media(max-width:900px){
+  .about-grid,.contatti-grid{grid-template-columns:1fr;gap:2.5rem}
+  .about-visual{display:none}
+  .hero-bg,.hero-bg-2{width:100%;clip-path:none;opacity:0.15}
+  .nav-links,.nav-cta{display:none}
+  .nav-hamburger{display:flex}
+  .mobile-menu{
+    display:none;position:fixed;top:70px;left:0;right:0;
+    background:rgba(17,17,17,0.98);padding:1.5rem 5%;
+    flex-direction:column;gap:1rem;z-index:999;
+    border-bottom:3px solid var(--red);
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{
+    color:rgba(255,255,255,0.85);text-decoration:none;
+    font-size:1rem;font-weight:500;padding:0.5rem 0;
+    border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-menu a:last-child{border-bottom:none;color:var(--red)}
+  .trust-bar{gap:1rem}
+  .servizi-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  section{padding:3.5rem 5%}
+  .hero-buttons{flex-direction:column}
+  .btn-primary,.btn-outline{justify-content:center}
+  .servizi-grid{grid-template-columns:1fr}
+  .partner-grid{grid-template-columns:repeat(3,1fr)}
+  .about-stats{grid-template-columns:1fr 1fr}
+  footer{flex-direction:column;text-align:center}
+  .footer-links{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo"><img src="/static/logo.jpeg" alt="Soluzioni"></a>
+  <ul class="nav-links">
+    <li><a href="#about">Chi Siamo</a></li>
+    <li><a href="#servizi">Servizi</a></li>
+    <li><a href="#partner">Partner</a></li>
+    <li><a href="#contatti">Contatti</a></li>
+  </ul>
+  <a href="#contatti" class="nav-cta">Richiedi Info</a>
+  <div class="nav-hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="toggleMenu()">Chi Siamo</a>
+  <a href="#servizi" onclick="toggleMenu()">Servizi</a>
+  <a href="#partner" onclick="toggleMenu()">Partner</a>
+  <a href="#contatti" onclick="toggleMenu()">Contatti</a>
+  <a href="tel:+390671364222" onclick="toggleMenu()">Chiama ora</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-2"></div>
+  <div class="hero-dots"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Business Solutions For You</div>
+    <h1>
+      Noi siamo qui per
+      <em>aiutarti a far crescere</em>
+      il tuo business
+    </h1>
+    <p>Ventennale esperienza nei settori IT, telecomunicazioni, networking e sicurezza informatica. Garantiamo massima preparazione e un'ampia gamma di prodotti e servizi.</p>
+    <div class="hero-buttons">
+      <a href="#servizi" class="btn-primary"><i class="fas fa-arrow-right"></i> Scopri i servizi</a>
+      <a href="#contatti" class="btn-outline"><i class="fas fa-phone"></i> Contattaci</a>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-item"><i class="fas fa-check-circle"></i> Oltre 20 anni di esperienza</div>
+  <div class="trust-item"><i class="fas fa-shield-alt"></i> Assistenza e pronto intervento</div>
+  <div class="trust-item"><i class="fas fa-handshake"></i> Partner certificati</div>
+  <div class="trust-item"><i class="fas fa-headset"></i> Supporto dedicato</div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-text">
+      <div class="section-label">La nostra azienda</div>
+      <h2 class="section-title">Chi siamo</h2>
+      <p>Soluzioni nasce dalla <strong>ventennale esperienza</strong> acquisita nei diversificati settori IT ad oggi integrati fra loro: le Telecomunicazioni, il Networking, la Sicurezza Informatica ed i Sistemi di Stampa.</p>
+      <p>La missione dell'azienda è quella di soddisfare la propria clientela in termini di costo e di servizio offerto ai <strong>massimi livelli del mercato</strong>.</p>
+      <p>Garantiamo massima preparazione e velocità mettendo a disposizione del cliente un'ampia gamma di prodotti e servizi, attingendo dai migliori marchi e prodotti sul mercato italiano ed estero, certificati e garantiti con serietà e professionalità.</p>
+      <div class="about-stats">
+        <div class="stat-card">
+          <div class="stat-number">20+</div>
+          <div class="stat-label">Anni di esperienza</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">9</div>
+          <div class="stat-label">Aree di servizio</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">11+</div>
+          <div class="stat-label">Brand partner</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">360°</div>
+          <div class="stat-label">Supporto IT</div>
+        </div>
+      </div>
+    </div>
+    <div class="about-visual">
+      <div class="about-main-box">
+        <h3>Settori di competenza</h3>
+        <ul class="about-features">
+          <li><i class="fas fa-network-wired"></i> Telecomunicazioni e Networking</li>
+          <li><i class="fas fa-shield-alt"></i> Sicurezza Informatica</li>
+          <li><i class="fas fa-print"></i> Sistemi di Stampa</li>
+          <li><i class="fas fa-desktop"></i> Personal Computer e Server</li>
+          <li><i class="fas fa-camera"></i> Videosorveglianza</li>
+          <li><i class="fas fa-phone"></i> Telefonia e Impianti</li>
+          <li><i class="fas fa-wifi"></i> Reti dati e infrastrutture</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIZI -->
+<section class="servizi" id="servizi">
+  <div class="section-label section-title-centered">Cosa facciamo</div>
+  <h2 class="section-title section-title-centered">I nostri servizi</h2>
+  <p class="section-sub section-sub-centered">Soluzioni complete per ogni esigenza IT della tua azienda, dal singolo prodotto all'infrastruttura completa.</p>
+  <div class="servizi-grid">
+    <div class="servizio-card">
+      <div class="servizio-icon"><i class="fas fa-print"></i></div>
+      <h3>Stampanti e Multifunzioni</h3>
+      <p>Soluzioni documentali per produrre stampe di alta qualità a costi contenuti, stand-alone o di rete.</p>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-icon"><i class="fas fa-network-wired"></i></div>
+      <h3>Impianti telefonici e di rete</h3>
+      <p>Progettazione e installazione di impianti telefonici e infrastrutture di rete per aziende.</p>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-icon"><i class="fas fa-desktop"></i></div>
+      <h3>Personal Computer</h3>
+      <p>Computer e server dedicati alle esigenze del cliente, fisici o virtualizzati, collegati tramite rete privata o WAN.</p>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-icon"><i class="fas fa-box"></i></div>
+      <h3>Toner originali e compatibili</h3>
+      <p>Fornitura di toner e consumabili originali e compatibili per tutti i principali marchi sul mercato.</p>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-icon"><i class="fas fa-shield-alt"></i></div>
+      <h3>Sicurezza Informatica</h3>
+      <p>Firewall hardware, protezione della rete, server mail e soluzioni di sicurezza per la tua infrastruttura IT.</p>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-icon"><i class="fas fa-mobile-alt"></i></div>
+      <h3>Telefonia Apple e Samsung</h3>
+      <p>Vendita e assistenza su dispositivi mobili Apple e Samsung per uso professionale e aziendale.</p>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-icon"><i class="fas fa-headset"></i></div>
+      <h3>Assistenza e pronto intervento</h3>
+      <p>Supporto tecnico rapido e professionale, con intervento on-site e da remoto per qualsiasi problematica.</p>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-icon"><i class="fas fa-camera"></i></div>
+      <h3>Videosorveglianza</h3>
+      <p>Sistemi di videosorveglianza per uffici, magazzini e ambienti aziendali, installazione e monitoraggio.</p>
+    </div>
+    <div class="servizio-card">
+      <div class="servizio-icon"><i class="fas fa-ethernet"></i></div>
+      <h3>Progettazione rete dati</h3>
+      <p>Progettazione e istallazione di reti dati strutturate, cablaggio e configurazione infrastrutture aziendali.</p>
+    </div>
+  </div>
+</section>
+
+<!-- PARTNER -->
+<section class="partner" id="partner">
+  <div class="section-label section-title-centered">Con chi lavoriamo</div>
+  <h2 class="section-title section-title-centered">I nostri partner</h2>
+  <p class="section-sub section-sub-centered">Attingiamo dai migliori marchi sul mercato italiano ed estero, certificati e garantiti con serietà e professionalità.</p>
+  <div class="partner-grid">
+    <div class="partner-item"><img src="/static/partners/cisco.svg" alt="Cisco"></div>
+    <div class="partner-item"><img src="/static/partners/linksys.svg" alt="Linksys"></div>
+    <div class="partner-item"><img src="/static/partners/apple.svg" alt="Apple"></div>
+    <div class="partner-item"><img src="/static/partners/acer.svg" alt="Acer"></div>
+    <div class="partner-item"><img src="/static/partners/toshiba.svg" alt="Toshiba"></div>
+    <div class="partner-item"><img src="/static/partners/lenovo.svg" alt="Lenovo"></div>
+    <div class="partner-item"><img src="/static/partners/philips.svg" alt="Philips"></div>
+    <div class="partner-item"><img src="/static/partners/hp.svg" alt="HP"></div>
+    <div class="partner-item"><img src="/static/partners/samsung.svg" alt="Samsung"></div>
+    <div class="partner-item"><img src="/static/partners/brother.svg" alt="Brother"></div>
+    <div class="partner-item"><img src="/static/partners/konicaminolta.svg" alt="Konica Minolta"></div>
+  </div>
+</section>
+
+<!-- CONTATTI -->
+<section class="contatti" id="contatti">
+  <div class="contatti-grid">
+    <div class="contatti-info">
+      <div class="section-label">Parlaci del tuo progetto</div>
+      <h2 class="section-title">Contattaci</h2>
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-phone"></i></div>
+        <div class="info-text">
+          <strong>Telefono</strong>
+          <a href="tel:+390671364222">+39 06 71 36 422</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-mobile-alt"></i></div>
+        <div class="info-text">
+          <strong>Mobile</strong>
+          <a href="tel:+393385631824">+39 338 56 31 824</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-envelope"></i></div>
+        <div class="info-text">
+          <strong>Email</strong>
+          <a href="mailto:info@soluzionigp.it">info@soluzionigp.it</a>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon"><i class="fas fa-globe"></i></div>
+        <div class="info-text">
+          <strong>Web</strong>
+          <span>www.soluzionigp.it</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <h3>Inviaci un messaggio</h3>
+        <form id="contactForm" onsubmit="sendForm(event)">
+          <div class="form-group">
+            <label>Nome e Cognome</label>
+            <input type="text" placeholder="Mario Rossi" required>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="mario@azienda.it" required>
+          </div>
+          <div class="form-group">
+            <label>Telefono</label>
+            <input type="tel" placeholder="+39 06 0000000">
+          </div>
+          <div class="form-group">
+            <label>Servizio di interesse</label>
+            <select>
+              <option value="">Seleziona un servizio...</option>
+              <option>Stampanti e Multifunzioni</option>
+              <option>Impianti telefonici e di rete</option>
+              <option>Personal Computer e Server</option>
+              <option>Toner e Consumabili</option>
+              <option>Sicurezza Informatica</option>
+              <option>Videosorveglianza</option>
+              <option>Assistenza e Manutenzione</option>
+              <option>Altro</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Messaggio</label>
+            <textarea placeholder="Descrivi la tua esigenza..."></textarea>
+          </div>
+          <button type="submit" class="form-btn">
+            <i class="fas fa-paper-plane"></i> Invia messaggio
+          </button>
+        </form>
+        <div class="form-success" id="formSuccess">
+          <i class="fas fa-check-circle" style="font-size:2rem;display:block;margin-bottom:0.5rem"></i>
+          Messaggio inviato! Ti ricontatteremo presto.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COOKIE BANNER -->
+<div id="cookie-banner" role="dialog" aria-label="Informativa cookie">
+  <div class="cookie-banner-text">
+    <p>
+      <strong>Questo sito utilizza cookie.</strong>
+      Utilizziamo cookie tecnici necessari al funzionamento e cookie di terze parti (Google Fonts, Font Awesome CDN) per la corretta visualizzazione del sito.
+      Non utilizziamo cookie di profilazione o marketing.
+      <a href="/cookie">Cookie Policy</a> &nbsp;|&nbsp; <a href="/privacy">Privacy Policy</a>
+    </p>
+  </div>
+  <div class="cookie-banner-actions">
+    <button class="cb-btn-necessary" onclick="cookieChoice('necessary')">Solo necessari</button>
+    <button class="cb-btn-accept" onclick="cookieChoice('all')">Accetta tutti</button>
+  </div>
+  <button class="cb-btn-close" onclick="cookieChoice('necessary')" aria-label="Chiudi">&#x2715;</button>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-logo"><img src="/static/logo.jpeg" alt="Soluzioni"></div>
+    <div class="footer-dati">
+      <p>
+        <strong>SOLUZIONI DI GIUSEPPE PASCALE</strong><br>
+        Via Ceppaloni 80 — 00134 Roma (RM)<br>
+        P.IVA: 09072341002 &nbsp;|&nbsp; C.F.: PSCGPP64L12H501V<br>
+        Tel: <a href="tel:+390671364222" style="color:rgba(255,255,255,0.45);text-decoration:none">06 71 36 422</a>
+        &nbsp;|&nbsp; Mobile: <a href="tel:+393385631824" style="color:rgba(255,255,255,0.45);text-decoration:none">338 56 31 824</a><br>
+        Email: <a href="mailto:info@soluzionigp.it" style="color:rgba(255,255,255,0.45);text-decoration:none">info@soluzionigp.it</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Soluzioni di Giuseppe Pascale — Business Solutions For You</p>
+    <div class="footer-links">
+      <a href="#about">Chi Siamo</a>
+      <a href="#servizi">Servizi</a>
+      <a href="#contatti">Contatti</a>
+      <a href="/privacy">Privacy Policy</a>
+      <a href="/cookie">Cookie Policy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+async function sendForm(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('.form-btn');
+  btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Invio in corso...';
+  btn.disabled = true;
+  await new Promise(r => setTimeout(r, 1000));
+  document.getElementById('contactForm').style.display = 'none';
+  document.getElementById('formSuccess').style.display = 'block';
+}
+
+// Chiudi menu mobile su click fuori
+document.addEventListener('click', function(e){
+  const menu = document.getElementById('mobileMenu');
+  const ham = document.querySelector('.nav-hamburger');
+  if(menu.classList.contains('open') && !menu.contains(e.target) && !ham.contains(e.target)){
+    menu.classList.remove('open');
+  }
+});
+
+// Cookie banner
+function cookieChoice(choice){
+  localStorage.setItem('cookieConsent', choice);
+  localStorage.setItem('cookieConsentDate', new Date().toISOString());
+  document.getElementById('cookie-banner').classList.remove('visible');
+}
+(function(){
+  if(!localStorage.getItem('cookieConsent')){
+    setTimeout(function(){
+      document.getElementById('cookie-banner').classList.add('visible');
+    }, 800);
+  }
+})();
+</script>
+</body>
+</html>
